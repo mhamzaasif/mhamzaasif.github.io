@@ -26,7 +26,13 @@ The repository should be named exactly:
 
 `mhamzaasif.github.io`
 
-GitHub Pages should use **GitHub Actions** as the deployment source.
+The default branch is `main`, and the deploy workflow only runs on pushes to `main`.
+
+### Important: GitHub Pages source
+
+In **Settings → Pages**, the "Source" must be set to **Deploy from a branch → GitHub Actions** (not "Deploy from a branch" pointing at the repository root).
+
+If Pages is configured to serve the repository root instead, the site will appear blank and the browser will try to load the raw `.tsx` sources (e.g. `/src/main.tsx`) instead of the compiled build in `dist/`.
 
 
 ## Theme
