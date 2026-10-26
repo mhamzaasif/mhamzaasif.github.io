@@ -20,8 +20,6 @@ npm run preview
 
 ## Before deploying
 
-Update the placeholder email and LinkedIn URL in `src/App.tsx`.
-
 The repository should be named exactly:
 
 `mhamzaasif.github.io`

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
 export type Route = {
-  page: "home" | "projects";
+  page: "home" | "projects" | "project";
   section?: string;
   projectId?: string;
 };
@@ -11,10 +11,8 @@ export function getRoute(): Route {
   if (hash.startsWith("#/")) {
     const parts = hash.slice(2).split("/").filter(Boolean);
     if (parts[0] === "projects") {
-      return {
-        page: "projects",
-        projectId: parts[1] ? decodeURIComponent(parts[1]) : undefined,
-      };
+      if (parts[1]) return { page: "project", projectId: decodeURIComponent(parts[1]) };
+      return { page: "projects" };
     }
     return { page: "home" };
   }
